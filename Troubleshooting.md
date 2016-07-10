@@ -70,3 +70,14 @@ FAILURE: Build failed with an exception.
 
 Try the installer mentioned here: http://www.minecraftforge.net/forum/index.php/topic,35273.msg185825.html
 
+----
+
+### Problem: On MacOSX, "Symbol not found: __ZNK5boost10filesystem4path16lexically_normalEv"
+
+#### Solution:
+
+Try this:
+```
+brew update
+brew upgrade
+```
