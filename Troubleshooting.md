@@ -1,4 +1,4 @@
-### Problem: DLL load failed: %1 is not a valid Win32 application:
+### Problem: On Windows, DLL load failed: %1 is not a valid Win32 application:
 
 ```
 C:\Malmo-0.11.2-Windows-64bit\Python_Examples>python run_mission.py
@@ -22,7 +22,7 @@ This error message can also be caused by the issue below.
 
 ***
 
-### Problem: 'The program can't start because xerces-c_3_1_vc120.dll is missing from your computer.'
+### Problem: On Windows, 'The program can't start because xerces-c_3_1_vc120.dll is missing from your computer.'
 
 #### Solution:
 
@@ -46,7 +46,7 @@ If you are trying to run Minecraft on a machine with no desktop environment inst
 
 ***
 
-### Problem: launchClient cannot find symbol setW(float) in Vector4f:
+### Problem: On MacOSX, launchClient cannot find symbol setW(float) in Vector4f:
 
 ```
 .../Minecraft/build/tmp/recompileMc/sources/net/minecraftforge/client/model/obj/OBJModel.java:597:
