@@ -40,6 +40,8 @@ at GradleStart.main(Unknown Source) [start/:?]
 Caused by: java.lang.UnsatisfiedLinkError: liblwjgl.so: wrong ELF class: ELFCLASS32 (Possible cause: architecture word width mismatch)
 ```
 
+----
+
 #### Solution:
 
 If you are trying to run Minecraft on a machine with no desktop environment installed then you will get this error. For example if you are SSH-ing into a cluster machine. The best approach is to run Minecraft on a different machine, one with a desktop environment installed. Make a note of its IP address and use the version of AgentHost::startMission that takes a ClientPool. See [Python_Examples/MultiMaze.py](https://github.com/Microsoft/malmo/blob/master/Malmo/samples/Python_examples/MultiMaze.py) for an example of that.
@@ -70,7 +72,7 @@ FAILURE: Build failed with an exception.
 
 Try the installer mentioned here: http://www.minecraftforge.net/forum/index.php/topic,35273.msg185825.html
 
-----
+***
 
 ### Problem: On MacOSX, "Symbol not found: __ZNK5boost10filesystem4path16lexically_normalEv"
 
@@ -81,6 +83,8 @@ Try this:
 brew update
 brew upgrade
 ```
+
+***
 
 ### Problem: What went wrong: Execution failed for task ':deobfMcMCP'. > Your Access Transformers be broke!
 
