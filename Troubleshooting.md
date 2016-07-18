@@ -81,3 +81,10 @@ Try this:
 brew update
 brew upgrade
 ```
+
+### Problem: What went wrong: Execution failed for task ':deobfMcMCP'. > Your Access Transformers be broke!
+
+#### Solution:
+
+Make sure you are using the 64-bit JDK, and that the `JAVA_HOME` variable is set to the location of your JDK installation, e.g. `C:\Program Files\Java\jdk1.8.0_92`
+
