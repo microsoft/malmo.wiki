@@ -90,3 +90,10 @@ brew upgrade
 
 Make sure you are using the 64-bit JDK, and that the `JAVA_HOME` variable is set to the location of your JDK installation, e.g. `C:\Program Files\Java\jdk1.8.0_92`
 
+***
+
+### Problem: "schemaLocation does not contain namespace-location pairs"
+
+#### Solution:
+
+Spaces in the location of your Malmo installation (e.g. `C:\Project Malmo\Malmo-0.14.0-Windows-64bit`) can cause problems because of a bug in our code (#220) when using MALMO_XSD_PATH to specify the location of the .xsd files. Until that bug is fixed please use paths without spaces.
