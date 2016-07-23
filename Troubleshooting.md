@@ -96,4 +96,4 @@ Make sure you are using the 64-bit JDK, and that the `JAVA_HOME` variable is set
 
 #### Solution:
 
-Spaces in the location of your Malmo installation (e.g. `C:\Project Malmo\Malmo-0.14.0-Windows-64bit`) can cause problems because of a bug in our code (#220). Until that bug is fixed please use paths without spaces.
+Spaces in the location of your Malmo installation (e.g. `C:\Project Malmo\Malmo-0.14.0-Windows-64bit`) can cause problems (#220). Please use paths without spaces.
