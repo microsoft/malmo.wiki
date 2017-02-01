@@ -7,3 +7,8 @@ Community links:
 - [A C# Mission Launcher For Project Malmo Minecraft](http://aihelpwebsite.com/Blog/EntryId/1019/A-C-Mission-Launcher-For-Project-Malmo-Minecraft)
 
 Research projects:
+- [Control of Memory, Active Perception, and Action in Minecraft](https://arxiv.org/pdf/1605.09128v1.pdf) (doesn't use Malmo)
+
+- A Deep Hierarchical Approach to Lifelong Learning in Minecraft - Chen Tessler, Shahar Givony, Tom Zahavy, Daniel J. Mankowitz, Shie Mannor
+ - [website](http://chentessler.wixsite.com/hdrlnminecraft)
+ - [paper](https://arxiv.org/pdf/1605.09128v1.pdf)
