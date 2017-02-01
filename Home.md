@@ -5,7 +5,7 @@ Useful links:
 
 Community links:
 - [A C# Mission Launcher For Project Malmo Minecraft](http://aihelpwebsite.com/Blog/EntryId/1019/A-C-Mission-Launcher-For-Project-Malmo-Minecraft)
-- [Reinforcement learning environments for Torch7](https://github.com/Kaixhin/rlenvs)
+- [Reinforcement learning environments for Torch7](https://github.com/Kaixhin/rlenvs) (includes Minecraft environment via Malmo)
 
 Research projects:
 - [Control of Memory, Active Perception, and Action in Minecraft](https://arxiv.org/pdf/1605.09128v1.pdf) (doesn't use Malmo)
