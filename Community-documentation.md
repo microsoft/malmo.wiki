@@ -14,3 +14,8 @@ Method 2: (On Linux - separate screen window)
 - `DISPLAY=:<FREE_DISPLAY_NUMBER>.0 ./launchClient.sh`
 
 Source: [Issue 291](https://github.com/Microsoft/malmo/issues/291)
+
+# Tuning the training speed
+Problem: To be able to train faster
+Solution: Please follow [this link](https://github.com/tambetm/gym-minecraft/wiki/Tuning)
+(ps: I will add more details, if any)
