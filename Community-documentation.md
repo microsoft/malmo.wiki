@@ -21,3 +21,9 @@ Problem: To be able to train faster
 
 Solution: Please follow [this link](https://github.com/tambetm/gym-minecraft/wiki/Tuning)
 (ps: I will add more details, if any)
+
+
+# Building for Windows 32-Bit
+Problem: To be able to build Malmo for a 32-Bit Windows machine.
+
+Solution: Please follow the instructions [here](https://github.com/okkhoy/malmo/wiki/Building-for-Windows-32-bit)
