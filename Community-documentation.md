@@ -4,6 +4,8 @@
 
 Problem: To get the distance of some obstacle/block in the line of sight of the agent
 
+Update: Due to the following [commit](https://github.com/Microsoft/malmo/commit/325bdc3a7fba94a45b5a186145284291c2e7d76e) we can get the distance directly from the `ObservationFromRay`
+
 Use the observation type: `ObservationFromRay`. It returns a JSON string like the following example:
    
     {
@@ -19,6 +21,8 @@ Use the observation type: `ObservationFromRay`. It returns a JSON string like th
 We can then use this with the information from `ObservationFromDiscreteCell` observation (that gives the players `(x, z)` position) to compute the distance.
 
 Source: [Issue 184](https://github.com/Microsoft/malmo/issues/184)
+
+[Some discussion on Gitter](https://gitter.im/Microsoft/malmo?at=58c7c93209e7ba8510c37263)
 
 ----
 
