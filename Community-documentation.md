@@ -4,7 +4,7 @@
 
 Problem: To get the distance of some obstacle/block in the line of sight of the agent
 
-Update: Due to the following [commit](https://github.com/Microsoft/malmo/commit/325bdc3a7fba94a45b5a186145284291c2e7d76e) we can get the distance directly from the `ObservationFromRay`
+> Update: Due to the following [commit](https://github.com/Microsoft/malmo/commit/325bdc3a7fba94a45b5a186145284291c2e7d76e) we can get the distance directly from the `ObservationFromRay`
 
 Use the observation type: `ObservationFromRay`. It returns a JSON string like the following example:
    
