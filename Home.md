@@ -1,6 +1,7 @@
 Welcome to the Malmo wiki!
 
 Useful links:
+- [[FAQ]]
 - [[Troubleshooting]]
 - [[Community-documentation]]
 
