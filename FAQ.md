@@ -2,6 +2,7 @@ _Many of these issues are dealt with in the [tutorial](https://github.com/Micros
 
 [- What is a useful first step when using Malmo?](#what-is-a-useful-first-step-when-using-malmo)  
 [- Why do stale mission elements persist into later missions?](#why-do-stale-mission-elements-persist-into-later-missions)  
+[- Why can't I control Minecraft? It's broken!](#why-cant-i-control-minecraft-its-broken)
 
 ## What is a useful first step when using Malmo?
 Before getting to grips with Malmo, and certainly before reporting any issues, it is worth switching on the Malmo mod diagnostic information. It is _highly_ recommended that you do this - in fact, I'm not sure why it's not enabled by default. To switch it on, do the following:
@@ -72,3 +73,8 @@ for iRepeat in range(num_reps):
 ...
 ```
 The main advantage to this approach is that it provides some sort of history - the end states of previous missions are left in the world. In terms of performance there is little to recommend it - it will force Minecraft to load more chunks, and will increase file and memory consumption. `patchwork_quilt.py` only does it because it's fun (and because it's a stress test).
+
+## Why can't I control Minecraft? It's broken!
+Because Malmo exists to allow _AIs_ to control Minecraft, not _humans_. To this end, it deliberately disables human mouse control, to make sure there is no accidental interference. Vanilla Minecraft captures the mouse, and any mouse movements change the yaw/pitch of the player. If this was left enabled in Malmo, it would be almost impossible to avoid disrupting experiments (unless the Minecraft clients were run on dedicated machines that no one had direct access to.) So, by default, mouse control is disabled.
+
+However, it can be extremely useful to _temporarily_ take control of Minecraft, during debugging/testing/mission design etc, so we introduced a toggle, to switch between AI and human control of the mouse. Simply click on the Minecraft window during game play and press the *Enter* key. (If you have [diagnostic output switched on](#what-is-a-useful-first-step-when-using-malmo) you will be able to see who is currently in control in the bottom-right corner of the screen.)
