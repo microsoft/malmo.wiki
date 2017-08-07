@@ -1,8 +1,23 @@
 _Many of these issues are dealt with in the [tutorial](https://github.com/Microsoft/malmo/blob/master/Malmo/samples/Python_examples/Tutorial.pdf) - this is a good place to start, as it introduces the main Malmo concepts and includes many hints and tips. For those too impatient to follow the tutorial, or who would like an explanation with a little more depth, read on._
 
-[- Stale mission elements persist into later missions](#stale-mission-elements-persist-into-later-missions)
+[- What is a useful first step when using Malmo?](#what-is-a-useful-first-step-when-using-malmo)  
+[- Why do stale mission elements persist into later missions?](#why-do-stale-mission-elements-persist-into-later-missions)  
 
-## Stale mission elements persist into later missions
+## What is a useful first step when using Malmo?
+Before getting to grips with Malmo, and certainly before reporting any issues, it is worth switching on the Malmo mod diagnostic information. It is _highly_ recommended that you do this - in fact, I'm not sure why it's not enabled by default. To switch it on, do the following:
+
+  1. In the Minecraft GUI, go to the Mod options and find Malmo in the list:
+
+
+  2. Press config, and cycle through the options for debug diagnostic level until "Show all diagnostics" is displayed:
+
+
+  3. You should now be able to see helpful diagnostic information in the Minecraft window, including:
+     - the Mission Control Port (10000 by default)
+     - whether Minecraft mouse control is set to "AI" or "human"
+     - the current state of the client and server state machines
+
+## Why do stale mission elements persist into later missions?
 Traditional reinforcement learning techniques work by running the same small task repeatedly, possibly thousands or millions of times. Ideally, the turnaround time between these "episodes" should be as small as possible, and the initial state of each episode should be the same.
 In Minecraft, the cost of creating a fresh new world - a clean initial state - is very high, taking many seconds even on a fast machine. To make reinforcement learning practical, Malmo needs to compromise between cleanliness and turnaround time.
 
