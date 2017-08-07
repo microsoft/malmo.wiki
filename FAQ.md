@@ -8,14 +8,24 @@ Before getting to grips with Malmo, and certainly before reporting any issues, i
 
   1. In the Minecraft GUI, go to the Mod options and find Malmo in the list:
 
+  <img src="https://github.com/Microsoft/malmo/wiki/images/mod_options.png" width="60%"/>
+
 
   2. Press config, and cycle through the options for debug diagnostic level until "Show all diagnostics" is displayed:
+
+  <img src="https://github.com/Microsoft/malmo/wiki/images/debug_level.png" width="60%"/>
 
 
   3. You should now be able to see helpful diagnostic information in the Minecraft window, including:
      - the Mission Control Port (10000 by default)
      - whether Minecraft mouse control is set to "AI" or "human"
      - the current state of the client and server state machines
+     - certain warning/error messages will also appear when relevant
+
+  <img src="https://github.com/Microsoft/malmo/wiki/images/diagnostic_info.png" width="60%"/>
+
+
+This information will almost certainly prove useful at some point.
 
 ## Why do stale mission elements persist into later missions?
 Traditional reinforcement learning techniques work by running the same small task repeatedly, possibly thousands or millions of times. Ideally, the turnaround time between these "episodes" should be as small as possible, and the initial state of each episode should be the same.
