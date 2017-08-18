@@ -1,6 +1,7 @@
 _Many of these issues are dealt with in the [tutorial](https://github.com/Microsoft/malmo/blob/master/Malmo/samples/Python_examples/Tutorial.pdf) - this is a good place to start, as it introduces the main Malmo concepts and includes many hints and tips. For those too impatient to follow the tutorial, or who would like an explanation with a little more depth, read on._
 
 [- What is a useful first step when using Malmo?](#what-is-a-useful-first-step-when-using-malmo)  
+[- Why do I get "Failed to find an available client for mission" when I try to run a tutorial?](#why-do-i-get-failed-to-find-an-available-client-for-mission-when-i-try-to-run-a-tutorial)  
 [- Why do stale mission elements persist into later missions?](#why-do-stale-mission-elements-persist-into-later-missions)  
 [- Why can't I control Minecraft? It's broken!](#why-cant-i-control-minecraft-its-broken)
 
@@ -27,6 +28,29 @@ Before getting to grips with Malmo, and certainly before reporting any issues, i
 
 
 This information will almost certainly prove useful at some point.
+
+## Why do I get "Failed to find an available client for mission" when I try to run a tutorial?
+There are two parts to Malmo - the _mod_, which runs inside Minecraft, and the _platform_, which runs with your agent code. Both these things need to be running. The platform code runs when you launch your agent - eg by typing `python tutorial_1.py`. When this runs, it will try to establish a connection with the Minecraft mod. If that connection can't be made, for whatever reason, you will see something like this message:
+
+```Failed to find an available client for this mission - tried all the clients in the supplied client pool```
+
+The first thing to check is that the mod is running. Inside the Malmo Minecraft folder is a script called `launchClient` - run this (either .sh or .bat, depending on your system).
+If you have done [step one in this FAQ](#what-is-a-useful-first-step-when-using-malmo) you will hopefully see a Minecraft instance running, with the words "CLIENT: DORMANT" at the top-left of the screen.
+
+At this point, you should be able to run your agent code.
+If this still fails, the next thing to check is the `Mission Control Port`. At the bottom right of the Minecraft screen, you should see the words "Mouse:AI" and "MCP: 10000". MCP is the Mission Control Port - the port which the Mod is listening on for all instructions about running missions. By default, Malmo uses 10000. If 10000 is already in use, the Mod will check 10001, then 10002... and so on, until it finds a free port. (This behaviour allows you to launch, say, four Minecraft clients, and communicate easily with each one, on the port range 10000-10003.)
+
+On the platform side (in your agent code) it is possible to specify the MCP, but if no port is specified, the default of 10000 will be used. Many of the python samples - including the tutorial files - use this default. All of this means that if some other program on your machine is sitting on port 10000, the communication between the platform and the mod will be broken.
+
+To fix this, either free up port 10000 (you may need to rerun Minecraft, or reset the MCP in the Mod configs GUI before this takes effect), or add something like the following to your agent code:
+
+```
+my_client_pool = MalmoPython.ClientPool()
+my_client_pool.add(MalmoPython.ClientInfo("127.0.0.1", 10001)) #10000 in use - try 10001
+...
+...
+agent_host.startMission( my_mission, my_client_pool, my_mission_record, 0, experimentID )
+```
 
 ## Why do stale mission elements persist into later missions?
 Traditional reinforcement learning techniques work by running the same small task repeatedly, possibly thousands or millions of times. Ideally, the turnaround time between these "episodes" should be as small as possible, and the initial state of each episode should be the same.
