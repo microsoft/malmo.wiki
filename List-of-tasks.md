@@ -60,9 +60,9 @@ Run craft_work.py. The agent receives a mission to make the rabbit stew. This re
 The agent receives positive rewards for collecting items and negative rewards for discarding items(see XML). Before crafting, the agent is commanded to check the inventory (eg. see line 264).
 To craft the items before making the final product(which is the rabbit stew), three craft commands are required:
 
--craft 1 cooked_rabbit = 1 rabbit + fuel
--craft 1 baked_potato = 1 potato + fuel
--craft 4 bowls = 3 planks
+* craft 1 cooked_rabbit = 1 rabbit + fuel
+* craft 1 baked_potato = 1 potato + fuel
+* craft 4 bowls = 3 planks
 
 These can then be used to make the rabbit stew:
 
