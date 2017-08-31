@@ -53,3 +53,17 @@ By default, the mobs don't move around at random, they hunt and attack the agent
             current_yaw -= 360
 
 The platform automatically starts each time the agent fails to dodge the mobs and dies, until it finally solves the mission and gets a larger reward.
+
+**Demonstrating use of basic crafting**
+
+Run craft_work.py. The agent receives a mission to make the rabbit stew. This requires the agent to walk around and collect/craft the items needed, which is a bowl, a cooked rabbit, a carrot, a mushroom and a baked potato.
+The agent receives positive rewards for collecting items and negative rewards for discarding items(see XML). Before crafting, the agent is commanded to check the inventory (eg. see line 264).
+To craft the items before making the final product(which is the rabbit stew), three craft commands are required:
+
+-craft 1 cooked_rabbit = 1 rabbit + fuel
+-craft 1 baked_potato = 1 potato + fuel
+-craft 4 bowls = 3 planks
+
+These can then be used to make the rabbit stew:
+
+1 rabbit_stew = 1 x cooked_rabbit + 1 x carrot + 1 x baked_potato + 1 x brown_mushroom + 1 x bowl (agent receives reward of 1000, mission ends)
