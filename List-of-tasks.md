@@ -35,3 +35,21 @@ Build_test.py tests the following:
  - Observation from ray
  - Inventory observations / hotkey commands
  - Parsing the MissionEnded XML message
+
+**Demo of mob_spawner block**
+
+Run mob_fun.py. The agent walks around an arena filled with mobs and 20 apples that are placed randomly.
+The agent receives a reward of 100 per apple collected, and it's mission is to collect all the apples while dodging the mobs in order to stay alive.
+By default, the mobs don't move around at random, they hunt and attack the agent, eventually killing it. This means the agent needs to move continuously to stay alive; it prioritise going to areas with most apples-using the `ObservationFromNearbyEntities` and the followings (also see lines 154-171)
+):
+
+    def getBestAngle(entities, current_yaw, current_health):
+        '''Scan through 360 degrees, looking for the best direction in which to take the next step.'''
+        us = findUs(entities)
+        scores=[]
+        while current_yaw < 0:
+        current_yaw += 360
+        while current_yaw > 360:
+            current_yaw -= 360
+
+The platform automatically starts each time the agent fails to dodge the mobs and dies, until it finally solves the mission and gets a larger reward.
