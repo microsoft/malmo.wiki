@@ -15,3 +15,23 @@ use the `line-of-sight observation` to help the agent to determine when to hit a
 The agent also prioritise going to areas with the largest sheep population. (Using the `nearby-entities observation`-see lines 214-239.)This, again, would maximize the reward.
 When the mission ends and before the next mission starts, a reward signal comes in-
 Then the platform will automatically start the next mission.
+
+
+**Demo of rewards for building**
+
+The agent in build_test.py does the followings to complete the build challenges:
+-observe the source grid and determine the state of each block, using the use the continuous turn/pitch commands and the `ObservationFromRay`.
+-strafing to the destination grid and using the discrete use command / inventory hotbar commands to reproduce the source grid.
+
+In order for this to happen, the exact number of required blocks is placed into the agent's inventory, using the `DrawingDecorator` / `BuildBattleDecorator` / `RewardForStructureCopying`.
+The agent also gets the reward of 1 per block and the reward of 1000 for completion, while the platform automatically starts the next mission.
+
+Build_test.py tests the following:
+ - Build battle decorator / reward producer
+ - Drawing decorator
+ - Inventory initialisation
+ - Discrete use command
+ - Continuous turn/pitch/strafe commands
+ - Observation from ray
+ - Inventory observations / hotkey commands
+ - Parsing the MissionEnded XML message
