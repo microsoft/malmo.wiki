@@ -4,7 +4,7 @@ Run hit_test.py. A simple agent with a diamond pickaxe randomly walks around an 
 
 These lines:
 
-los = ob[u'LineOfSight']
+    los = ob[u'LineOfSight']
                 type=los["type"]
                 if type == "Sheep":
                     agent_host.sendCommand("attack 1")
