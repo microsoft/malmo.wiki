@@ -4,14 +4,14 @@ Run hit_test.py. A siple agent with a diamond pickaxe randomly walks around an a
 
 These lines:
 
-> los = ob[u'LineOfSight']
->                 type=los["type"]
->                 if type == "Sheep":
->                     agent_host.sendCommand("attack 1")
->                     agent_host.sendCommand("attack 0")
+los = ob[u'LineOfSight']
+                type=los["type"]
+                if type == "Sheep":
+                    agent_host.sendCommand("attack 1")
+                    agent_host.sendCommand("attack 0")
 
-use the 'line-of-sight observation' to help the agent to determine when to hit and when not to hit.
+use the `line-of-sight observation` to help the agent to determine when to hit and when not to hit.
 
-The agent also prioritise going to areas with the largest sheep population. (Using the 'nearby-entities observation'-see lines 214-239.)This, again, would maximize the reward.
+The agent also prioritise going to areas with the largest sheep population. (Using the `nearby-entities observation`-see lines 214-239.)This, again, would maximize the reward.
 When the mission ends and before the next mission starts, a reward signal comes in-
 Then the platform will automatically start the next mission.
