@@ -30,6 +30,22 @@ Check that you have `C:\Program Files (x86)\CodeSynthesis XSD 4.0\bin64` on your
 
 ***
 
+### Problem: 'ImportError: No module named MalmoPython'
+
+This is can be caused one of the following:
+
+* Trying to run Malmo from source without building it.
+* Running a (pre)built Malmo, but missing the `MalmoPython.so` or `MalmoPython.lib` file in the path or directory.
+
+#### Solution:
+
+This can be solved by, respectively:
+
+* Building the Malmo from source or installing the pre-built binaries (the last of which is recommended)
+* Adding the mentioned file to your MALMMOPATH, or copying the file to the directory from from which you start the agent. This file can be found in the `xxx_Examples` folder (substitute `xxx` for the programming language used).
+
+***
+
 ### Problem: launchClient fails with error about wrong ELF class:
 
 ```
